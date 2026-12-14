@@ -1,0 +1,6 @@
+{
+  "name": "Academic Registry — Student Management System",
+  "description": "Full-stack Student Management System with React, Express.js, and persistent SQLite database for managing, searching, and editing student records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
