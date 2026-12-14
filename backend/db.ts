@@ -2,7 +2,10 @@ import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DATA_DIR = path.resolve(process.cwd(), 'backend', 'data');
+const isVercel = Boolean(process.env.VERCEL);
+const DATA_DIR = isVercel
+  ? path.join('/tmp', 'data')
+  : path.resolve(process.cwd(), 'backend', 'data');
 const DB_PATH = path.resolve(DATA_DIR, 'students.db');
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -127,6 +130,9 @@ export function initializeDatabase(): void {
     seedTransaction(seedStudents);
   }
 }
+
+// Ensure the schema and seed data exist whenever the database module is loaded (including Vercel cold starts).
+initializeDatabase();
 
 export function getDatabasePath(): string {
   return DB_PATH;
